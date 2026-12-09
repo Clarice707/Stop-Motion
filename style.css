@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display&display=swap');
 
 /* =========================
-   BASE (MODO ESCURO)
+   BASE (MODO ESCURO PADRÃO)
 ========================= */
 body {
     margin: 0;
@@ -12,8 +12,13 @@ body {
     transition: background 0.3s, color 0.3s;
 }
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 70px;
+}
+
 /* =========================
-   MODO CLARO 
+   MODO CLARO
 ========================= */
 body.light-mode {
     background: #f5f5f5;
@@ -43,8 +48,16 @@ header h1 {
     letter-spacing: 2px;
 }
 
+.subtitulo {
+    text-align: center;
+    font-size: 1.1em;
+    letter-spacing: 1px;
+    margin: 0 0 15px;
+    opacity: 0.8;
+}
+
 /* =========================
-   NAVBAR 
+   NAVBAR
 ========================= */
 body.light-mode .navbar {
     background-color: #ffffff !important;
@@ -57,6 +70,10 @@ body.light-mode .navbar a {
 /* =========================
    SEÇÕES
 ========================= */
+p {
+    text-align: justify;
+}
+
 section {
     padding: 35px;
 }
@@ -67,6 +84,120 @@ h2 {
     border-left: 4px solid #c8a2ff;
     padding-left: 12px;
     font-size: 2em;
+}
+
+/* modo claro: roxo mais escuro para dar contraste */
+body.light-mode h2,
+body.light-mode header h1 {
+    color: #5a4b7c;
+    border-color: #5a4b7c;
+}
+
+section.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+section.reveal.visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================
+   HISTÓRIA: TEXTO COM MINIATURAS
+========================= */
+.historia-texto {
+    max-width: none;
+}
+
+.historia-texto::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+.historia-texto p {
+    margin: 0 0 26px;
+}
+
+/* ano em destaque antes de cada parágrafo */
+.ano {
+    font-family: 'Cinzel', serif;
+    color: #c8a2ff;
+    font-size: 1.15em;
+    margin: 0 0 4px;
+    text-align: left;
+}
+
+body.light-mode .ano {
+    color: #5a4b7c;
+}
+
+/* miniaturas */
+.mini {
+    width: 120px;
+    margin: 4px 0 8px;
+}
+
+.mini.grande {
+    width: 160px;
+}
+
+.mini.pequeno {
+    width: 100px;
+}
+
+.mini.direita {
+    float: right;
+    margin-left: 18px;
+    clear: right;
+}
+
+.mini.esquerda {
+    float: left;
+    margin-right: 18px;
+    clear: left;
+}
+
+.mini img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(200, 162, 255, 0.2);
+}
+
+.mini.horizontal img {
+    aspect-ratio: 4 / 3;
+}
+
+.mini figcaption {
+    margin-top: 6px;
+    font-size: 0.75em;
+    text-align: center;
+    opacity: 0.8;
+}
+
+/* duas miniaturas lado a lado */
+.mini-par {
+    display: flex;
+    gap: 8px;
+    margin: 4px 0 8px;
+}
+
+.mini-par.direita {
+    float: right;
+    margin-left: 18px;
+    clear: right;
+}
+
+.mini-par .mini {
+    float: none;
+    width: 90px;
+    margin: 0;
 }
 
 /* =========================
@@ -85,13 +216,11 @@ h2 {
     overflow: hidden;
     border-radius: 10px;
     margin: 0;
-
     opacity: 0;
     transform: translateY(20px);
     animation: aparecer 0.8s ease forwards;
 }
 
-/* animação */
 .galeria figure:nth-child(1) { animation-delay: 0.1s; }
 .galeria figure:nth-child(2) { animation-delay: 0.2s; }
 .galeria figure:nth-child(3) { animation-delay: 0.3s; }
@@ -105,6 +234,7 @@ h2 {
     object-fit: cover;
     display: block;
     transition: 0.4s;
+    cursor: zoom-in;
 }
 
 .galeria figure:hover img {
@@ -112,7 +242,6 @@ h2 {
     transform: scale(1.05);
 }
 
-/* legenda */
 .galeria figcaption {
     position: absolute;
     bottom: 0;
@@ -121,9 +250,7 @@ h2 {
     color: white;
     font-size: 0.85em;
     text-align: center;
-
     background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
-
     opacity: 0;
     transform: translateY(20px);
     transition: 0.4s;
@@ -134,12 +261,29 @@ h2 {
     transform: translateY(0);
 }
 
-/* animação */
 @keyframes aparecer {
     to {
         opacity: 1;
         transform: translateY(0);
     }
+}
+
+/* efeito visual ao clicar no card */
+.galeria figure.ativo {
+    background-color: rgba(200, 162, 255, 0.15);
+    transform: scale(1.03);
+    box-shadow: 0 0 15px rgba(200, 162, 255, 0.4);
+}
+
+/* lightbox */
+#imagemAmpliada {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    max-height: 80vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
 }
 
 /* =========================
@@ -178,18 +322,42 @@ body.light-mode table {
     color: #111;
 }
 
+/* =========================
+   LISTA DE TÉCNICAS
+========================= */
+ul.tecnicas {
+    max-width: none;
+    margin: 0;
+    padding: 0 0 0 20px;
+}
 
-
-ul li {
-    padding: 6px 0;
+ul.tecnicas li {
+    padding: 8px 0;
     transition: 0.3s ease;
 }
 
-ul li:hover {
+ul.tecnicas li strong {
+    display: block;
+    color: #c8a2ff;
+    text-align: left;
+}
+
+ul.tecnicas li span {
+    display: block;
+    text-align: justify;
+    hyphens: auto;
+}
+
+ul.tecnicas li:hover {
     color: #c8a2ff;
     text-shadow: 0 0 8px #c8a2ff;
     transform: translateX(4px);
 }
+
+body.light-mode ul.tecnicas li strong {
+    color: #5a4b7c;
+}
+
 /* =========================
    FORMULÁRIO
 ========================= */
@@ -210,7 +378,7 @@ body.light-mode textarea {
 }
 
 /* =========================
-   BOTÃO
+   BOTÕES
 ========================= */
 button {
     background-color: #5a4b7c;
@@ -225,6 +393,26 @@ button:hover {
     background-color: #7a5fcf;
 }
 
+#topo {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s;
+    z-index: 1000;
+}
+
+#topo.mostrar {
+    opacity: 1;
+    pointer-events: auto;
+}
+
 /* =========================
    FOOTER
 ========================= */
@@ -235,14 +423,47 @@ footer {
     border-top: 1px solid #5a4b7c;
 }
 
+footer p {
+    text-align: center;
+    margin: 0;
+}
+
 body.light-mode footer {
     background-color: #fff;
     color: #111;
 }
 
-/* efeito visual */
-.galeria figure.ativo {
-    background-color: rgba(200, 162, 255, 0.15);
-    transform: scale(1.03);
-    box-shadow: 0 0 15px rgba(200, 162, 255, 0.4);
+/* =========================
+   RESPONSIVO
+========================= */
+@media (max-width: 768px) {
+    body { font-size: 16px; }
+    header { padding: 20px; }
+    header h1 { font-size: 2em; }
+    section { padding: 20px 10px; }
+    h2 { font-size: 1.5em; }
+    ul.tecnicas { padding-left: 15px; }
+
+    /* no celular não existe hover: legenda sempre visível */
+    .galeria figcaption {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (max-width: 576px) {
+    .mini.direita,
+    .mini.esquerda,
+    .mini-par.direita {
+        float: none;
+        margin: 12px auto;
+    }
+
+    .mini-par {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .galeria figure { width: 100%; }
 }
